@@ -1,0 +1,111 @@
+﻿<Window x:Class="Spendings.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Spendings"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="600" Width="1000">
+    <Grid>
+        <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button Content="Add Spending" Grid.Column="0" 
+        Width="120"
+        Margin="0,0,0,100"
+        Command="{Binding ShowAddValueTextBoxCommand}"/>
+            <Button Content="Remove Spending" Grid.Column="1" HorizontalAlignment="Center"
+Width="120"
+Margin="0,0,0,100"
+Command="{Binding ShowRemoveValueTextBoxCommand}"/>
+            <Button Content="Show Spendings" Grid.Column="2" HorizontalAlignment="Center"
+Width="120"
+Margin="0,0,0,100"
+Command="{Binding ShowSpendingsListCommand}"/>
+            <Button Content="Show Total Spending" Grid.Column="3" HorizontalAlignment="Center"
+Width="120"
+Margin="0,0,0,100"
+Command="{Binding ShowTotalSpendingCommand}"/>
+        </Grid>
+        <Border Visibility="{Binding AddValueTextBoxVisibility}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="White"
+            Padding="15">
+
+            <StackPanel>
+                <TextBox Width="200"
+                     Margin="0,0,0,10"
+                     Text="{Binding AddValueText,
+                     UpdateSourceTrigger=PropertyChanged}"/>
+
+                <Button Content="Submit Spending"
+                    Width="120"
+                    Command="{Binding AddValueCommand}" x:Name="Add"/>
+            </StackPanel>
+            
+        </Border>
+        <Border Visibility="{Binding RemoveValueTextBoxVisibility}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="White"
+            Padding="15">
+
+            <StackPanel>
+                
+                <TextBox Width="200"
+                     Margin="0,0,0,10"
+                     Text="{Binding RemoveValueText,
+                     UpdateSourceTrigger=PropertyChanged}"/>
+
+                <Button Content="Delete Spending"
+                    Width="120"
+                    Command="{Binding RemoveValueCommand}" x:Name="Remove"/>
+            </StackPanel>
+
+        </Border>
+        <Border Visibility="{Binding SpendingsListVisibility}"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Bottom"
+    Background="White"
+    Padding="15">
+            <StackPanel Margin="0,0,0,45">
+                <Border BorderBrush="Black" BorderThickness="2">
+                    <ScrollViewer Width="340" Height="200" >
+                        <TextBox Text="{Binding ListText, Mode=OneWay}"
+         IsReadOnly="True"
+         BorderThickness="0"
+         Background="Transparent"
+         TextWrapping="Wrap"/>
+                    </ScrollViewer>
+                </Border>
+               
+
+
+                <Button Content="Close"
+    Width="120"
+    Command="{Binding CloseTextCommand}" Margin="0,15,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Visibility="{Binding TotalSpendingVisibility}"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Bottom"
+    Background="White"
+    Padding="15">
+            <StackPanel>
+                <TextBox Text="{Binding TotalSpending, Mode=OneWay}"
+                     FontSize="25" Margin="0,0,0,210"/>
+                <Button Content="Close"
+Width="120"
+Command="{Binding CloseTotalSpendingCommand}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+    
+</Window>

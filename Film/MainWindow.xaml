@@ -1,0 +1,23 @@
+﻿<Window x:Class="FilmInfo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FilmInfo"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="800" Width="500">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="125"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="Black">
+            <TextBlock Text="Film Info" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="40" FontFamily="Papyrus" Foreground="White"/>
+        </Border>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Button x:Name="Long" Margin="10, 0">Long info</Button>
+            <Button x:Name="Short" Margin="10, 0">Short Info</Button></StackPanel>
+        <Frame Name="MainFrame" NavigationUIVisibility="Hidden" Grid.Row="2" Visibility="Collapsed"/>
+    </Grid>
+</Window>
